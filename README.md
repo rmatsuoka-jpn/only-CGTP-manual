@@ -34,6 +34,6 @@ ChatGPTを主体にアプリを開発するための、環境調査手順・実�
 
 ## 知見の提供と更新
 
-利用者は自身の開発リポジトリに結果を残してください。共有価値のある発見は[知見提供のひな型](templates/knowledge-feedback.md)で管理者に提供できます。共通マニュアルへのIssue・PR・更新は管理者が行います。詳細は[CONTRIBUTING](CONTRIBUTING.md)。
+利用者は自身の開発リポジトリに結果を残してください。知見の提供は任意です。共有したい発見がある場合は、[知見提供のひな型](templates/knowledge-feedback.md)を参考に、[GitHub Discussions](https://github.com/rmatsuoka-jpn/only-CGTP-manual/discussions) へ投稿できます。提供しなくてもマニュアルの利用や開発に支障はありません。共通マニュアルへのIssue・PR・更新は管理者が行います。詳細は[CONTRIBUTING](CONTRIBUTING.md)。
 
 重要な更新は[CHANGELOG](CHANGELOG.md)、詳細は[Issues](https://github.com/rmatsuoka-jpn/only-CGTP-manual/issues)・[PR](https://github.com/rmatsuoka-jpn/only-CGTP-manual/pulls)・Git履歴で追跡できます。
