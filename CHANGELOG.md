@@ -2,6 +2,10 @@
 
 重要な変更の要約を記録する。詳細は関連Issue・PRとGitの履歴を参照。誤字などの軽微な変更はGit履歴のみでよい。
 
+## 2026-12-04 QR転送開発の追加知見
+
+- [#5](https://github.com/rmatsuoka-jpn/only-CGTP-manual/issues/5): 複数コミットの一括反映、ジョブ開始前のCI失敗の切り分け、SET 2・CI運用改善の実測記録を追記。個別設定・未確認事項を区別し、共通CIの推奨値は変更しない。
+
 ## 2026-12-04 知見提供窓口の明確化
 
 - [#3](https://github.com/rmatsuoka-jpn/only-CGTP-manual/issues/3): GitHub Discussionsを任意の知見提供窓口として明記。投稿・レポート作成は任意とし、Issue・PR・更新は引き続き管理者が担当する。

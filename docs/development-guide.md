@@ -13,6 +13,18 @@ ChatGPT内のコード実行は可能な範囲の試験・ファイル生成に�
 4. update_ref相当で新commitに進める。可能ならexpected_shaを指定し、forceしない。
 5. HEADと変更結果を再取得。通信切断や競合では再送前に成否・HEAD・差分を確認する。
 
+### 複数コミットをまとめてブランチに反映
+
+CIがブランチ更新ごとに起動する構成では、履歴単位と検証単位を分けられる。上記のtree/commit操作で機能単位のコミットを連結し、最後に一度だけrefを更新する方法が実測済み（[QR転送の追加記録](../records/2026-12-04-offline-qr-transfer.md)）。
+
+1. 現在のHEAD（H0）とtree（T0）を取得する。
+2. T0をbase_tree_sha、H0をparent_shaの基準として、最初の新tree T1とcommit C1を作成する。
+3. 次の変更はT1をbase_tree_sha、C1をparent_shaとして新tree T2とcommit C2を作成する。必要なコミットまで繰り返す。
+4. 最終commitを指定してupdate_refを1回行う。expected_shaには最初のH0を指定し、forceは使わない。
+5. 実際のHEAD・コミット列・差分を確認し、最終HEADで必要なCIを実施する。
+
+途中のコミットをrefに反映する必要はない。ただし初回の依存取得や中間結果に依存する作業は個別反映が適切。競合・通信断時は再送前に現在のHEADと未反映コミットを確認する。古いrunのキャンセルは合格ではない。CIの起動回数はworkflowの設定に依存し、削減額は実測なしに断定しない。
+
 PRでは変更理由、対象Issue、テスト結果、実際に検証したSHA、未確認事項を記録。レビュー・承認前に勝手にマージや公開をしない。
 
 参考: [Git trees](https://docs.github.com/en/rest/git/trees)、[Git commits](https://docs.github.com/en/rest/git/commits)、[Git refs](https://docs.github.com/en/rest/git/refs)。
